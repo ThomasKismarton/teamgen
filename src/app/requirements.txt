@@ -1,3 +1,4 @@
 flask
 flask-restful
-mysql-connector-python
+requests
+# mysql-connector-python
