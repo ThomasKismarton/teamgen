@@ -37,7 +37,7 @@ body {
   border-radius: 10px;
   background-color: white;
   text-align: center;
-  width: 20%
+  width: 40%
 }
 
 .labelForm {
@@ -66,69 +66,46 @@ body {
   width: 30%;
   height: auto;
   max-height: 40%;
-  padding: 10px;
-  margin: 5px;
   display: flex;
   flex-wrap: wrap;
-  flex-direction: column;
-  justify-content: space-evenly;
-  align-items: center;
+  padding: 10px;
+  margin: 5px;
+  align-items: left;
   border-width: thick;
   border: solid;
   border-radius: 10px;
 }
 
-div[type1=Bug] {
-  background-color: var(--bug);
+.move {
+  padding: 2px;
+  margin: 2px;
+  border: solid;
+  border-radius: 5px;
+  background-color: white;
+  text-align: left;
+  width: 60%
 }
-div[type1=Dark] {
-  background-color: var(--dark);
+
+.item {
+  padding: 2px;
+  top-padding: 16px;
+  margin: 2px;
+  border: solid;
+  border-radius: 5px;
+  background-color: #e8d4a2;
+  text-align: left;
+  width: 60%
 }
-div[type1=Dragon] {
-  background-color: var(--dragon);
+
+.left_wrapper {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
 }
-div[type1=Electric] {
-  background-color: var(--electric);
-}
-div[type1=Fairy] {
-  background-color: var(--fairy);
-}
-div[type1=Fighting] {
-  background-color: var(--fighting);
-}
-div[type1=Fire] {
-  background-color: var(--fire);
-}
-div[type1=Flying] {
-  background-color: var(--flying);
-}
-div[type1=Ghost] {
-  background-color: var(--ghost);
-}
-div[type1=Ground] {
-  background-color: var(--ground);
-}
-div[type1=Ice] {
-  background-color: var(--ice);
-}
-div[type1=Normal] {
-  background-color: var(--normal);
-}
-div[type1=Poison] {
-  background-color: var(--poison);
-}
-div[type1=Psychic] {
-  background-color: var(--psychic);
-}
-div[type1=Rock] {
-  background-color: var(--rock);
-}
-div[type1=Steel] {
-  background-color: var(--steel);
-}
-div[type1=Water] {
-  background-color: var(--water);
-}
-div[type1=Grass] {
-  background-color: var(--grass);
+ 
+.right_wrapper {
+  width: 50%;
+  align-items: center;
 }

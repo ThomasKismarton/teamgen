@@ -3,10 +3,6 @@
         <title>Teamgen V.1</title>
         <link rel="stylesheet" href="style.php" media="screen">
         <?php 
-            function get_sprite($val) {
-                return '<img src="sprites/Pokémon/RSE/Emerald/' . "$val.png" . '"/>';
-            }
-
             function size_of_team($val) {
                 $ts = $_POST['teamsize'];
                 if ($ts > 0 && $ts < 7) {
@@ -15,14 +11,18 @@
                 return 6;
             }
 
-            function get_type($val) { # Allows for invalid input - should prompt user/disallow
-                $val = strtolower($val);
-                $types = array('water', 'ice', 'grass', 'fire', 'electric', 'dark', 'fairy', 'steel', 'ground', 'flying', 'fighting', 'psychic',
-                'ghost', 'rock', 'normal', 'poison', 'bug', 'dragon');
-                if (in_array($val, $types, false)) {
-                    return $val;
-                }
-                return "random";
+            $filePath = '../pokemon/1.png';
+
+            if (file_exists($filePath)) {
+                // Detect the correct MIME type (e.g., image/jpeg, image/png)
+                $mimeType = mime_content_type($filePath);
+                
+                header("Content-Type: " . $mimeType);
+                header("Content-Length: " . filesize($filePath));
+                
+                // Output the image directly to the browser
+                readfile($filePath);
+                exit;
             }
         ?>
     </head>
@@ -35,14 +35,6 @@
                     <label for="teamsize" class="nameplate"> Size of team to generate: </label>
                     <input type="number" id="teamsize" class="stackedLabel" name="teamsize" min="1" max="6"/>
                 </div>
-                <div>
-                    <label for="primary" class="nameplate"> Primary typing of Pokemon: </label>
-                    <input type="text" id="primary" class="stackedLabel" name="primary">
-                </div>
-                <div>
-                    <label for="secondary" class="nameplate"> Secondary typing of Pokemon: </label>
-                    <input type="text" id="secondary" class="stackedLabel" name="secondary">
-                </div>
                 <input type="submit" name="randteam" value="Generate Random Team"/>
             </form>
 
@@ -50,25 +42,32 @@
             <?php
                 if(isset($_POST['randteam'])) {
                     $teamsize = size_of_team($_POST['teamsize']);
-                    $primary = get_type($_POST['primary']);
-                    $secondary = get_type($_POST['secondary']);
-                    $json = file_get_contents('http://app/teamgen/' . $teamsize . '/' . $primary . '/' . $secondary);
-                    $obj = json_decode($json);
-                        $pokeds = $obj->Pokemon;
+                    $json = file_get_contents('http://app/teamgen/'.$teamsize);
+                    $data = json_decode($json);
 
-                    foreach ($pokeds as $pokedict) {
-                        $o = "<div class=pokemon ";
-                        $id = "";
-                        foreach ($pokedict as $k => $v) {
-                            $o .= "$k=$v ";
-                            if ($k == "Name") {
-                                $name = $v;
-                            }
-                            if ($k == "PokeID") {
-                                $img = get_sprite($v);
-                            }
+                    foreach ($data as $pokedict) {
+                        $id = $pokedict?->id;
+                        $moves = $pokedict?->competitive_data->moves;
+                        $item = $pokedict?->competitive_data->item;
+                        if (is_array($item)) {
+                            $item = $item[0];
                         }
-                        $o .= '>' . '<div class="nameplate">' . $name . '</div>' . $img . '</div>';
+                        $name = ucfirst($pokedict?->name);
+                        $type1 = $pokedict?->types[0]->type->name;
+                        $img = '/src/pokemon/0.png';
+                        $o = "<div class=pokemon style=\"background-color: var(--$type1)\">";
+                        $o .= "<div class=left_wrapper>";
+                        $o .= "<div class=nameplate>".$name."</div>";
+                        foreach($moves as $move) {
+                            if (is_array($move)) {
+                                $move = $move[0];
+                            }
+                            $o .= "<div class=move>".$move."</div>";
+                        }
+                        $o .= "<div class=item>".$item."</div></div>";
+                        $o .= "<div class=right_wrapper>";
+                        $o .= "<img src=\"0.png\"/>";
+                        $o .= "</div></div>";
                         echo($o);
                     }
                 }
